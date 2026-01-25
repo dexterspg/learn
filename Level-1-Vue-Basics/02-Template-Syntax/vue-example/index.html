@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Template Syntax - Vue 3</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <div class="container">
+            <h1>User Profile - Vue 3</h1>
+
+            <div class="profile-card">
+                <!-- Mustache syntax {{ }} for text interpolation -->
+                <h2>{{ userData.name }}</h2>
+
+                <!-- Can use expressions inside mustaches -->
+                <p>Age: {{ userData.age }} years old</p>
+
+                <!-- v-html directive for HTML content (use cautiously!) -->
+                <div v-html="userData.bio" class="bio-box"></div>
+
+                <!-- Complex expressions with methods -->
+                <p>{{ getGreeting() }}</p>
+
+                <!-- Using computed property -->
+                <p><strong>Formatted hobbies:</strong> {{ formattedHobbies }}</p>
+
+                <button @click="updateProfile">Update Profile</button>
+            </div>
+
+            <div class="info-box">
+                <h3>How This Works:</h3>
+                <ul>
+                    <li><strong>{{ }}</strong> (Mustache) - Text interpolation, escapes HTML</li>
+                    <li><strong>v-html</strong> - Renders raw HTML (XSS risk!)</li>
+                    <li><strong>Reactivity</strong> - UI updates automatically when data changes</li>
+                    <li><strong>Expressions</strong> - Can use JS expressions inside {{ }}</li>
+                    <li><strong>No DOM manipulation</strong> - Vue handles everything!</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

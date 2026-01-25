@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Template Syntax - Vanilla JS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>User Profile - Vanilla JavaScript</h1>
+
+        <div class="profile-card">
+            <!-- Text content using textContent -->
+            <h2 id="userName"></h2>
+            <p id="userAge"></p>
+
+            <!-- HTML content using innerHTML -->
+            <div id="userBio"></div>
+
+            <!-- Template literal example -->
+            <p id="greeting"></p>
+
+            <button id="updateBtn">Update Profile</button>
+        </div>
+
+        <div class="info-box">
+            <h3>How This Works:</h3>
+            <ul>
+                <li><strong>textContent</strong> - Sets text safely (no HTML)</li>
+                <li><strong>innerHTML</strong> - Can set HTML (XSS risk!)</li>
+                <li><strong>Template literals</strong> - String interpolation with ``</li>
+                <li><strong>Manual updates</strong> - We must explicitly update DOM</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
