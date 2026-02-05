@@ -1,8 +1,7 @@
-const { createApp, ref, computed } = Vue;
-const { Quasar, QLayout, QPageContainer, QPage, QCard, QCardSection, QCardActions, QSeparator, QBtn, QList, QItem, QItemSection, QItemLabel } = Quasar;
-
-const app = createApp({
+const app = Vue.createApp({
     setup() {
+        const { ref, computed } = Vue;
+
         // Same reactive data as Vue example
         const userData = ref({
             name: 'Alice Johnson',
@@ -33,7 +32,7 @@ const app = createApp({
             // Quasar notification plugin (bonus!)
             Quasar.Notify.create({
                 message: 'Profile updated successfully!',
-                color: 'primary',
+                color: 'positive',
                 icon: 'check_circle',
                 position: 'top'
             });
@@ -48,10 +47,9 @@ const app = createApp({
     }
 });
 
-// Use Quasar plugin
 app.use(Quasar, {
-    plugins: {
-        Notify: Quasar.Notify
+    config: {
+        notify: {}
     }
 });
 

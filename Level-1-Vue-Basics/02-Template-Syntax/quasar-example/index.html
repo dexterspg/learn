@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Template Syntax - Quasar</title>
     <link href="https://fonts.googleapis.com/css?family=Roboto:100,300,400,500,700,900|Material+Icons" rel="stylesheet" type="text/css">
-    <link href="https://cdn.jsdelivr.net/npm/quasar@2.12.0/dist/quasar.prod.css" rel="stylesheet" type="text/css">
+    <link href="https://cdn.jsdelivr.net/npm/quasar@2.14.0/dist/quasar.prod.css" rel="stylesheet" type="text/css">
 </head>
 <body>
     <div id="q-app">
         <q-layout view="hHh lpR fFf">
             <q-page-container>
-                <q-page class="flex flex-center" style="background: linear-gradient(135deg, #1976d2 0%, #004ba0 100%);">
+                <q-page class="flex flex-center" style="background: linear-gradient(135deg, #1976d2 0%, #004ba0 100%); min-height: 100vh;">
                     <div style="width: 100%; max-width: 800px; padding: 20px;">
 
                         <h1 class="text-h3 text-white text-center q-mb-lg">User Profile - Quasar</h1>
@@ -26,14 +26,14 @@
                                 </div>
                             </q-card-section>
 
-                            <q-separator />
+                            <q-separator></q-separator>
 
                             <q-card-section>
                                 <!-- v-html still works in Quasar -->
                                 <div v-html="userData.bio" class="bio-content"></div>
                             </q-card-section>
 
-                            <q-separator />
+                            <q-separator></q-separator>
 
                             <q-card-section>
                                 <p class="text-body1">{{ getGreeting() }}</p>
@@ -49,7 +49,7 @@
                                     label="Update Profile"
                                     @click="updateProfile"
                                     icon="edit"
-                                />
+                                ></q-btn>
                             </q-card-actions>
                         </q-card>
 
@@ -97,7 +97,7 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/vue@3/dist/vue.global.prod.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/quasar@2.12.0/dist/quasar.umd.prod.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/quasar@2.14.0/dist/quasar.umd.prod.js"></script>
     <script src="app.js"></script>
 </body>
 </html>
