@@ -1,0 +1,24 @@
+# render.yaml - Infrastructure as Code for Render
+#
+# This file defines your deployment configuration in the repo itself.
+# Real teams commit this so anyone can recreate the exact same deployment.
+# Render reads this file when you connect your repo.
+#
+# Docs: https://render.com/docs/blueprint-spec
+
+services:
+  - type: web           # A web service (has a public URL)
+    name: my-website    # Name shown in the Render dashboard
+    runtime: docker     # Use our Dockerfile to build and run
+    dockerfilePath: ./my-website/Dockerfile
+    dockerContext: ./my-website
+
+    # Free tier - note: free web services sleep after 15 min of inactivity.
+    # First request after sleep takes ~30s (cold start). Fine for learning.
+    plan: free
+
+    # Render injects PORT automatically. nginx reads it via ${PORT} in the template.
+    # You can add more env vars here for things like API keys, DB URLs, etc.
+    envVars:
+      - key: PORT
+        value: 10000    # Render's default port for web services
